@@ -11,6 +11,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import AddDriverForm from "./add-driver-form";
 
 export default function DriverManagement() {
   return (
@@ -21,10 +23,23 @@ export default function DriverManagement() {
                 <CardTitle>Driver Management</CardTitle>
                 <CardDescription>Add, view, and manage driver profiles.</CardDescription>
             </div>
-            <Button size="sm">
-                <PlusCircle className="w-4 h-4 mr-2" />
-                Add Driver
-            </Button>
+             <Dialog>
+              <DialogTrigger asChild>
+                <Button size="sm">
+                  <PlusCircle className="w-4 h-4 mr-2" />
+                  Add Driver
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                  <DialogTitle>Add New Driver</DialogTitle>
+                  <DialogDescription>
+                    Enter the details for the new driver. Click save when you're done.
+                  </DialogDescription>
+                </DialogHeader>
+                <AddDriverForm />
+              </DialogContent>
+            </Dialog>
         </div>
       </CardHeader>
       <CardContent>
