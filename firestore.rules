@@ -1,16 +1,10 @@
-
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Allow users to read their own user document to get their role
+    // Allow logged-in users to read their own user document
     match /users/{userId} {
       allow read: if request.auth != null && request.auth.uid == userId;
-    }
-
-    // Default deny all other access
-    match /{document=**} {
-      allow read, write: if false;
+      allow write: if false; // Do not allow client-side writes for now
     }
   }
 }
