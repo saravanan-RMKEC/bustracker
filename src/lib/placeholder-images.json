@@ -1,3 +1,29 @@
+
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "driver-1",
+      "description": "Photo of driver John Doe",
+      "imageUrl": "https://picsum.photos/seed/driver1/100/100",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "driver-2",
+      "description": "Photo of driver Jane Smith",
+      "imageUrl": "https://picsum.photos/seed/driver2/100/100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "driver-3",
+      "description": "Photo of driver Mike Johnson",
+      "imageUrl": "https://picsum.photos/seed/driver3/100/100",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "driver-4",
+      "description": "Photo of driver Emily Davis",
+      "imageUrl": "https://picsum.photos/seed/driver4/100/100",
+      "imageHint": "woman portrait"
+    }
+  ]
 }
