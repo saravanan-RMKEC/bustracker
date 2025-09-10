@@ -1,3 +1,5 @@
+"use client";
+
 import InfoCards from "./components/info-cards";
 import AttendanceLog from "./components/attendance-log";
 import ParentMap from "./components/parent-map";

@@ -1,3 +1,5 @@
+"use client";
+
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import FleetOverview from "./components/fleet-overview";
 import RouteAssignment from "./components/route-assignment";
@@ -5,9 +7,12 @@ import DriverManagement from "./components/driver-management";
 import AttendanceRecords from "./components/attendance-records";
 import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useSearchParams } from "next/navigation";
 
-export default function AdminDashboardPage({ searchParams }: { searchParams: { tab: string } }) {
-  const tab = searchParams.tab || 'fleet';
+
+export default function AdminDashboardPage() {
+  const searchParams = useSearchParams();
+  const tab = searchParams.get('tab') || 'fleet';
 
   return (
     <Tabs defaultValue={tab} className="w-full">
