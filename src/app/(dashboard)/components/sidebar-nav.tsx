@@ -15,6 +15,8 @@ import {
   Settings,
 } from "lucide-react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+
 
 const parentNav = [
   { name: "Dashboard", href: "/parent", icon: LayoutDashboard },
@@ -32,40 +34,74 @@ const adminNav = [
 
 export default function SidebarNav() {
   const pathname = usePathname();
-  const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams();
-  const tab = searchParams.get('tab');
+  const searchParams = useSearchParams();
+  const currentTab = searchParams.get("tab");
 
   const isAdmin = pathname.startsWith("/admin");
   const navItems = isAdmin ? adminNav : parentNav;
 
   const checkActive = (href: string) => {
-    if (href.includes('?tab=')) {
-        const [path, query] = href.split('?tab=');
-        return pathname === path && tab === query;
+    const [path, queryString] = href.split('?');
+    if (pathname !== path) {
+      return false;
     }
-    if (href.includes('#')) {
-        return pathname === href.split('#')[0];
+
+    if (queryString) {
+      const hrefTab = new URLSearchParams(queryString).get('tab');
+      return hrefTab === currentTab;
     }
-    return pathname === href && !tab;
+
+    // This handles the main '/admin' link, which should only be active if no tab is selected.
+    // The default tab is 'fleet', so we check against that.
+    return !currentTab || currentTab === 'fleet' && href === '/admin?tab=fleet' || !currentTab && href === '/admin';
   };
+  
+   const checkDashboardActive = () => {
+    // The main dashboard is active if we are on /admin and there's no tab, or if the tab is 'fleet'.
+    // The link for "Dashboard" in adminNav is just "/admin".
+    if (pathname !== '/admin') return false;
+    return !currentTab;
+  };
+
 
   return (
     <SidebarMenu>
-      {navItems.map((item) => (
-        <SidebarMenuItem key={item.name}>
-          <SidebarMenuButton
-            asChild
-            isActive={checkActive(item.href)}
-            disabled={item.disabled}
-            tooltip={item.name}
-          >
-            <Link href={item.href}>
-              <item.icon />
-              <span>{item.name}</span>
-            </Link>
-          </SidebarMenuButton>
-        </SidebarMenuItem>
-      ))}
+      {navItems.map((item) => {
+         // Special handling for the main admin dashboard link
+         if (isAdmin && item.name === 'Dashboard') {
+            return (
+              <SidebarMenuItem key={item.name}>
+                <SidebarMenuButton
+                  asChild
+                  isActive={checkDashboardActive()}
+                  disabled={item.disabled}
+                  tooltip={item.name}
+                >
+                  <Link href={item.href}>
+                    <item.icon />
+                    <span>{item.name}</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            )
+        }
+
+        return (
+            <SidebarMenuItem key={item.name}>
+            <SidebarMenuButton
+                asChild
+                isActive={checkActive(item.href)}
+                disabled={item.disabled}
+                tooltip={item.name}
+            >
+                <Link href={item.href}>
+                <item.icon />
+                <span>{item.name}</span>
+                </Link>
+            </SidebarMenuButton>
+            </SidebarMenuItem>
+        )
+    })}
     </SidebarMenu>
   );
 }
