@@ -14,6 +14,10 @@ import { AlertTriangle, LogIn } from "lucide-react";
 import Logo from "@/components/common/logo";
 import Link from "next/link";
 
+// For prototyping purposes, we'll use a hardcoded admin email.
+// In a production app, this should be handled with custom claims in Firebase.
+const ADMIN_EMAIL = "admin@example.com";
+
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -28,7 +32,11 @@ export default function LoginPage() {
 
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      router.push("/parent");
+      if (email === ADMIN_EMAIL) {
+        router.push("/admin");
+      } else {
+        router.push("/parent");
+      }
     } catch (error: any) {
       setError(error.message);
     } finally {
@@ -51,7 +59,9 @@ export default function LoginPage() {
                 <Logo className="h-12 w-12 text-primary" />
             </div>
           <CardTitle className="font-headline">Login to College Bus Tracker</CardTitle>
-          <CardDescription>Enter your credentials to access your dashboard.</CardDescription>
+          <CardDescription>
+            Use <code className="font-mono bg-muted px-1 py-0.5 rounded">admin@example.com</code> to access the admin dashboard.
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleLogin} className="space-y-4">
