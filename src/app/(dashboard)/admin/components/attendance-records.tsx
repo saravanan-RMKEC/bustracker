@@ -1,10 +1,20 @@
+
+"use client";
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { allAttendanceLogs, students, routes } from "@/lib/data";
 import { format } from "date-fns";
 import { Badge } from "@/components/ui/badge";
+import { useEffect, useState } from "react";
 
 export default function AttendanceRecords() {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   return (
     <Card>
       <CardHeader>
@@ -33,8 +43,8 @@ export default function AttendanceRecords() {
                   <TableCell>
                     <Badge variant={log.status === 'boarded' ? 'default' : 'secondary'} className="capitalize">{log.status}</Badge>
                   </TableCell>
-                  <TableCell>{format(new Date(log.timestamp), "MMM d, yyyy")}</TableCell>
-                  <TableCell>{format(new Date(log.timestamp), "h:mm a")}</TableCell>
+                  <TableCell>{isClient ? format(new Date(log.timestamp), "MMM d, yyyy") : ''}</TableCell>
+                  <TableCell>{isClient ? format(new Date(log.timestamp), "h:mm a") : ''}</TableCell>
                 </TableRow>
               );
             })}

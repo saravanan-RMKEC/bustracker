@@ -50,15 +50,19 @@ export const students: Student[] = [
   { id: 'student-007', name: 'Charlie (Parent-1 Child)', parentId: 'parent-1', routeId: 'route-A', stopId: 'stop-A3' },
 ];
 
+const today = new Date();
+const yesterday = new Date(today);
+yesterday.setDate(yesterday.getDate() - 1);
+
 export const attendanceLogs: Attendance[] = [
-    { id: 'att-1', studentId: 'student-007', timestamp: new Date(Date.now() - 3600000 * 3).toISOString(), status: 'dropped', location: { lat: 34.08, lng: -118.26 } },
-    { id: 'att-2', studentId: 'student-007', timestamp: new Date(Date.now() - 3600000 * 4).toISOString(), status: 'boarded', location: { lat: 34.08, lng: -118.26 } },
-    { id: 'att-3', studentId: 'student-007', timestamp: new Date(Date.now() - 3600000 * 27).toISOString(), status: 'dropped', location: { lat: 34.08, lng: -118.26 } },
-    { id: 'att-4', studentId: 'student-007', timestamp: new Date(Date.now() - 3600000 * 28).toISOString(), status: 'boarded', location: { lat: 34.08, lng: -118.26 } },
+    { id: 'att-1', studentId: 'student-007', timestamp: new Date(new Date().setHours(15, 30, 0, 0)).toISOString(), status: 'dropped', location: { lat: 34.08, lng: -118.26 } },
+    { id: 'att-2', studentId: 'student-007', timestamp: new Date(new Date().setHours(8, 0, 0, 0)).toISOString(), status: 'boarded', location: { lat: 34.08, lng: -118.26 } },
+    { id: 'att-3', studentId: 'student-007', timestamp: new Date(yesterday.setHours(15, 30, 0, 0)).toISOString(), status: 'dropped', location: { lat: 34.08, lng: -118.26 } },
+    { id: 'att-4', studentId: 'student-007', timestamp: new Date(yesterday.setHours(8, 0, 0, 0)).toISOString(), status: 'boarded', location: { lat: 34.08, lng: -118.26 } },
 ];
 
 export const allAttendanceLogs: Attendance[] = [
     ...attendanceLogs,
-    { id: 'att-5', studentId: 'student-001', timestamp: new Date(Date.now() - 3600000 * 4).toISOString(), status: 'boarded', location: { lat: 34.06, lng: -118.24 } },
-    { id: 'att-6', studentId: 'student-002', timestamp: new Date(Date.now() - 3600000 * 4).toISOString(), status: 'boarded', location: { lat: 34.06, lng: -118.24 } },
+    { id: 'att-5', studentId: 'student-001', timestamp: new Date(new Date().setHours(8, 5, 0, 0)).toISOString(), status: 'boarded', location: { lat: 34.06, lng: -118.24 } },
+    { id: 'att-6', studentId: 'student-002', timestamp: new Date(new Date().setHours(8, 5, 0, 0)).toISOString(), status: 'boarded', location: { lat: 34.06, lng: -118.24 } },
 ];

@@ -1,11 +1,21 @@
+
+"use client";
+
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { attendanceLogs, students } from "@/lib/data";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { format } from "date-fns";
 import { Badge } from "@/components/ui/badge";
+import { useEffect, useState } from "react";
 
 export default function AttendanceLog() {
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   const child = students.find(s => s.id === 'student-007');
   const childLogs = attendanceLogs.filter(log => log.studentId === child?.id);
 
@@ -36,8 +46,8 @@ export default function AttendanceLog() {
                     {log.status}
                   </Badge>
                 </TableCell>
-                <TableCell>{format(new Date(log.timestamp), "MMM d, yyyy")}</TableCell>
-                <TableCell>{format(new Date(log.timestamp), "h:mm a")}</TableCell>
+                <TableCell>{isClient ? format(new Date(log.timestamp), "MMM d, yyyy") : ''}</TableCell>
+                <TableCell>{isClient ? format(new Date(log.timestamp), "h:mm a") : ''}</TableCell>
               </TableRow>
             ))}
           </TableBody>
