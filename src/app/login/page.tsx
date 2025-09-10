@@ -3,8 +3,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "@/lib/firebase";
+import { signInWithEmailAndPassword, User } from "firebase/auth";
+import { doc, getDoc } from "firebase/firestore";
+import { auth, db } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -14,9 +15,17 @@ import { AlertTriangle, LogIn } from "lucide-react";
 import Logo from "@/components/common/logo";
 import Link from "next/link";
 
-// For prototyping purposes, we'll use a hardcoded admin email.
-// In a production app, this should be handled with custom claims in Firebase.
-const ADMIN_EMAIL = "admin@example.com";
+const getUserRole = async (user: User): Promise<string | null> => {
+  const userDocRef = doc(db, "users", user.uid);
+  const userDocSnap = await getDoc(userDocRef);
+
+  if (userDocSnap.exists()) {
+    return userDocSnap.data().role || null;
+  } else {
+    return null;
+  }
+};
+
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -31,14 +40,24 @@ export default function LoginPage() {
     setError(null);
 
     try {
-      await signInWithEmailAndPassword(auth, email, password);
-      if (email === ADMIN_EMAIL) {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      const role = await getUserRole(user);
+
+      if (role === "admin") {
         router.push("/admin");
-      } else {
+      } else if (role === "parent") {
         router.push("/parent");
+      } else {
+        setError("Your user role is not configured correctly. Please contact support.");
+        await auth.signOut(); // Log out user if role is invalid
       }
     } catch (error: any) {
-      setError(error.message);
+       if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
+        setError("Invalid email or password. Please try again.");
+      } else {
+        setError(error.message);
+      }
     } finally {
       setLoading(false);
     }
@@ -60,7 +79,7 @@ export default function LoginPage() {
             </div>
           <CardTitle className="font-headline">Login to College Bus Tracker</CardTitle>
           <CardDescription>
-            Use <code className="font-mono bg-muted px-1 py-0.5 rounded">admin@example.com</code> to access the admin dashboard.
+            Enter your credentials to access your dashboard.
           </CardDescription>
         </CardHeader>
         <CardContent>
