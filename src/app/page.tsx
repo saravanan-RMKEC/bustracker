@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Bus, ShieldCheck } from "lucide-react";
+import { Bus, ShieldCheck, LogIn } from "lucide-react";
 import Logo from "@/components/common/logo";
 
 export default function Home() {
@@ -15,6 +15,15 @@ export default function Home() {
         <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
           Your reliable partner in school transportation. Live tracking, attendance, and peace of mind for parents and administrators.
         </p>
+      </div>
+
+      <div className="absolute top-4 right-4">
+        <Button asChild variant="outline">
+          <Link href="/login">
+            <LogIn className="mr-2 h-4 w-4" />
+            Log In
+          </Link>
+        </Button>
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-4xl">
