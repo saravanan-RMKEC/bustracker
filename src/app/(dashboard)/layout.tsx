@@ -1,10 +1,6 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { onAuthStateChanged, User } from "firebase/auth";
-import { auth } from "@/lib/firebase";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -26,64 +22,12 @@ import { User as UserIcon, LogOut } from "lucide-react";
 import Link from "next/link";
 import Logo from "@/components/common/logo";
 import SidebarNav from "./components/sidebar-nav";
-import { Skeleton } from "@/components/ui/skeleton";
 
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const router = useRouter();
-  const pathname = usePathname();
-
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        setUser(user);
-      } else {
-        setUser(null);
-      }
-      setIsLoading(false);
-    });
-
-    return () => unsubscribe();
-  }, []);
-
-  useEffect(() => {
-    if (!isLoading && !user && pathname !== '/login') {
-      router.push("/login");
-    }
-  }, [isLoading, user, router, pathname]);
-
-  const handleLogout = async () => {
-    try {
-      await auth.signOut();
-      router.push("/login");
-    } catch (error) {
-      console.error("Error signing out: ", error);
-    }
-  };
-
-  if (isLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="w-full max-w-md space-y-4 p-4">
-          <Skeleton className="h-12 w-full" />
-          <Skeleton className="h-48 w-full" />
-          <div className="flex gap-4">
-            <Skeleton className="h-24 flex-1" />
-            <Skeleton className="h-24 flex-1" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return null; // or a login redirect, though the effect handles this
-  }
 
   return (
     <SidebarProvider>
@@ -117,7 +61,7 @@ export default function DashboardLayout({
               <DropdownMenuItem>Settings</DropdownMenuItem>
               <DropdownMenuItem>Support</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={handleLogout}>
+              <DropdownMenuItem>
                   <LogOut className="mr-2 h-4 w-4" />
                   <span>Log out</span>
               </DropdownMenuItem>

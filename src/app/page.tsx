@@ -19,7 +19,7 @@ export default function Home() {
 
       <div className="absolute top-4 right-4">
         <Button asChild variant="outline">
-          <Link href="/login">
+          <Link href="/parent">
             <LogIn className="mr-2 h-4 w-4" />
             Log In
           </Link>
