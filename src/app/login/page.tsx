@@ -50,7 +50,7 @@ export default function LoginPage() {
             <div className="flex justify-center mb-4">
                 <Logo className="h-12 w-12 text-primary" />
             </div>
-          <CardTitle className="font-headline">Login to Campus Voyager</CardTitle>
+          <CardTitle className="font-headline">Login to College Bus Tracker</CardTitle>
           <CardDescription>Enter your credentials to access your dashboard.</CardDescription>
         </CardHeader>
         <CardContent>

@@ -19,7 +19,7 @@ export default function FleetMap() {
             defaultZoom={12}
             gestureHandling={"greedy"}
             disableDefaultUI={true}
-            mapId="campus-voyager-admin-map"
+            mapId="college-bus-tracker-admin-map"
         >
             {buses.map(bus => (
                 <AdvancedMarker key={bus.id} position={bus.currentLocation} title={`Bus ${bus.busNumber}`}>

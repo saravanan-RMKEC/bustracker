@@ -58,7 +58,7 @@ export default function MapView() {
       defaultZoom={13}
       gestureHandling={"greedy"}
       disableDefaultUI={true}
-      mapId="campus-voyager-map"
+      mapId="college-bus-tracker-map"
     >
       {/* Bus Marker */}
       <AdvancedMarker position={busPosition}>

@@ -10,7 +10,7 @@ export default function Home() {
       <div className="flex flex-col items-center text-center mb-12">
         <Logo className="h-16 w-16 mb-4 text-primary" />
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground font-headline">
-          Welcome to Campus Voyager
+          Welcome to College Bus Tracker
         </h1>
         <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
           Your reliable partner in school transportation. Live tracking, attendance, and peace of mind for parents and administrators.
@@ -63,7 +63,7 @@ export default function Home() {
       </div>
 
       <footer className="mt-16 text-center text-muted-foreground text-sm">
-        <p>&copy; {new Date().getFullYear()} Campus Voyager. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} College Bus Tracker. All rights reserved.</p>
       </footer>
     </main>
   );
