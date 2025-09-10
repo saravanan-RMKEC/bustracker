@@ -1,8 +1,9 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { onAuthStateChanged } from "firebase/auth";
+import { usePathname, useRouter } from "next/navigation";
+import { onAuthStateChanged, User } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -21,7 +22,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { User, LogOut } from "lucide-react";
+import { User as UserIcon, LogOut } from "lucide-react";
 import Link from "next/link";
 import Logo from "@/components/common/logo";
 import SidebarNav from "./components/sidebar-nav";
@@ -32,23 +33,30 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
-        setIsAuthenticated(true);
+        setUser(user);
       } else {
-        router.push("/login");
+        setUser(null);
       }
       setIsLoading(false);
     });
 
     return () => unsubscribe();
-  }, [router]);
-  
+  }, []);
+
+  useEffect(() => {
+    if (!isLoading && !user && pathname !== '/login') {
+      router.push("/login");
+    }
+  }, [isLoading, user, router, pathname]);
+
   const handleLogout = async () => {
     try {
       await auth.signOut();
@@ -73,7 +81,7 @@ export default function DashboardLayout({
     );
   }
 
-  if (!isAuthenticated) {
+  if (!user) {
     return null; // or a login redirect, though the effect handles this
   }
 
@@ -99,7 +107,7 @@ export default function DashboardLayout({
               <Avatar className="cursor-pointer h-9 w-9">
                 <AvatarImage src="https://picsum.photos/seed/user/100/100" alt="User" data-ai-hint="person avatar" />
                 <AvatarFallback>
-                  <User />
+                  <UserIcon />
                 </AvatarFallback>
               </Avatar>
             </DropdownMenuTrigger>
