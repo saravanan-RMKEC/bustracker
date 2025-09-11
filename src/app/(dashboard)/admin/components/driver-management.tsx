@@ -18,6 +18,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import AddDriverForm from "./add-driver-form";
+import type { AddDriverFormData } from "./add-driver-form";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -33,6 +34,7 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function DriverManagement() {
   const [drivers, setDrivers] = useState<Driver[]>(initialDrivers);
+  const [isAddDriverOpen, setIsAddDriverOpen] = useState(false);
   const { toast } = useToast();
 
   const handleRemoveDriver = (driverId: string) => {
@@ -40,6 +42,20 @@ export default function DriverManagement() {
     toast({
       title: "Driver Removed",
       description: "The driver has been removed from the list.",
+    });
+  };
+
+  const handleAddDriver = (data: AddDriverFormData) => {
+    const newDriver: Driver = {
+      id: `driver-${Date.now()}`,
+      ...data,
+      imageUrl: `https://picsum.photos/seed/${Math.random()}/100/100`,
+    };
+    setDrivers(prevDrivers => [newDriver, ...prevDrivers]);
+    setIsAddDriverOpen(false);
+     toast({
+      title: "Driver Added",
+      description: `${data.name} has been added to the list.`,
     });
   };
 
@@ -51,7 +67,7 @@ export default function DriverManagement() {
                 <CardTitle>Driver Management</CardTitle>
                 <CardDescription>Add, view, and manage driver profiles.</CardDescription>
             </div>
-             <Dialog>
+             <Dialog open={isAddDriverOpen} onOpenChange={setIsAddDriverOpen}>
               <DialogTrigger asChild>
                 <Button size="sm">
                   <PlusCircle className="w-4 h-4 mr-2" />
@@ -65,7 +81,7 @@ export default function DriverManagement() {
                     Enter the details for the new driver. Click save when you're done.
                   </DialogDescription>
                 </DialogHeader>
-                <AddDriverForm />
+                <AddDriverForm onDriverAdded={handleAddDriver} />
               </DialogContent>
             </Dialog>
         </div>

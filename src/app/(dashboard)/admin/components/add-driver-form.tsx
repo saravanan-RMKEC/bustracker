@@ -13,7 +13,6 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { useToast } from "@/hooks/use-toast";
 
 const indianPhoneNumberRegex = /^\+91[1-9]\d{9}$/;
 
@@ -29,9 +28,14 @@ const formSchema = z.object({
   }),
 });
 
-export default function AddDriverForm() {
-    const { toast } = useToast();
-    const form = useForm<z.infer<typeof formSchema>>({
+export type AddDriverFormData = z.infer<typeof formSchema>;
+
+interface AddDriverFormProps {
+    onDriverAdded: (data: AddDriverFormData) => void;
+}
+
+export default function AddDriverForm({ onDriverAdded }: AddDriverFormProps) {
+    const form = useForm<AddDriverFormData>({
         resolver: zodResolver(formSchema),
         defaultValues: {
             name: "",
@@ -40,19 +44,9 @@ export default function AddDriverForm() {
         },
     });
 
-    function onSubmit(values: z.infer<typeof formSchema>) {
-        // NOTE: This is a UI demonstration.
-        // In a real application, you would create a server action here 
-        // to save the data to your database.
-        console.log("New Driver Data:", values);
-        toast({
-            title: "Driver Added (Simulated)",
-            description: `${values.name} has been added to the list.`,
-        });
-        
-        // Here you would typically close the dialog.
-        // This requires passing down a function from the parent `DriverManagement` component.
-        // For simplicity, we are just logging and showing a toast.
+    function onSubmit(values: AddDriverFormData) {
+        onDriverAdded(values);
+        form.reset();
     }
 
     return (
