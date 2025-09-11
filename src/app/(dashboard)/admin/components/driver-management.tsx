@@ -5,8 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { MoreHorizontal, PlusCircle, Trash2 } from "lucide-react";
-import { drivers as initialDrivers, buses } from "@/lib/data";
-import type { Driver } from "@/lib/types";
+import { drivers as initialDrivers, buses as initialBuses } from "@/lib/data";
+import type { Driver, Bus } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -34,11 +34,15 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function DriverManagement() {
   const [drivers, setDrivers] = useState<Driver[]>(initialDrivers);
+  const [buses, setBuses] = useState<Bus[]>(initialBuses);
   const [isAddDriverOpen, setIsAddDriverOpen] = useState(false);
   const { toast } = useToast();
 
   const handleRemoveDriver = (driverId: string) => {
+    // Also unassign the bus if the driver was assigned to one
+    setBuses(prevBuses => prevBuses.map(bus => bus.driverId === driverId ? { ...bus, driverId: 'unassigned' } : bus));
     setDrivers(prevDrivers => prevDrivers.filter(driver => driver.id !== driverId));
+    
     toast({
       title: "Driver Removed",
       description: "The driver has been removed from the list.",
@@ -46,18 +50,33 @@ export default function DriverManagement() {
   };
 
   const handleAddDriver = (data: AddDriverFormData) => {
+    const newDriverId = `driver-${Date.now()}`;
     const newDriver: Driver = {
-      id: `driver-${Date.now()}`,
-      ...data,
+      id: newDriverId,
+      name: data.name,
+      contact: data.contact,
+      licenseNumber: data.licenseNumber,
       imageUrl: `https://picsum.photos/seed/${Math.random()}/100/100`,
     };
+
     setDrivers(prevDrivers => [newDriver, ...prevDrivers]);
+
+    if (data.busId) {
+      setBuses(prevBuses => 
+        prevBuses.map(bus => 
+          bus.id === data.busId ? { ...bus, driverId: newDriverId } : bus
+        )
+      );
+    }
+    
     setIsAddDriverOpen(false);
-     toast({
+    toast({
       title: "Driver Added",
       description: `${data.name} has been added to the list.`,
     });
   };
+
+  const unassignedBuses = buses.filter(bus => !drivers.some(d => d.id === bus.driverId) || bus.driverId === 'unassigned');
 
   return (
     <Card>
@@ -81,7 +100,7 @@ export default function DriverManagement() {
                     Enter the details for the new driver. Click save when you're done.
                   </DialogDescription>
                 </DialogHeader>
-                <AddDriverForm onDriverAdded={handleAddDriver} />
+                <AddDriverForm onDriverAdded={handleAddDriver} availableBuses={unassignedBuses} />
               </DialogContent>
             </Dialog>
         </div>
@@ -146,7 +165,7 @@ export default function DriverManagement() {
                           <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
                           <AlertDialogDescription>
                             This action cannot be undone. This will permanently remove the
-                            driver from the list.
+                            driver from the list and unassign their bus.
                           </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter>
