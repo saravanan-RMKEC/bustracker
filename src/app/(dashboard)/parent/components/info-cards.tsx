@@ -16,7 +16,7 @@ export default function InfoCards() {
         </CardHeader>
         <CardContent>
           <div className="text-lg font-bold">Bus is 5 minutes away</div>
-          <p className="text-xs text-muted-foreground">Next Stop: Oak Street & 1st Ave</p>
+          <p className="text-xs text-muted-foreground">Next Stop: Panagal Park</p>
         </CardContent>
       </Card>
       
