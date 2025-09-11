@@ -115,7 +115,6 @@ export default function AddDriverForm({ onDriverAdded, availableBuses }: AddDriv
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="">Unassigned</SelectItem>
                     {availableBuses.map(bus => (
                       <SelectItem key={bus.id} value={bus.id}>
                         Bus {bus.busNumber} (Capacity: {bus.capacity})
