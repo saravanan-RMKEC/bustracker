@@ -1,3 +1,4 @@
+
 "use client";
 
 import { usePathname } from "next/navigation";
@@ -46,21 +47,30 @@ export default function SidebarNav() {
       return false;
     }
 
-    if (queryString) {
-      const hrefTab = new URLSearchParams(queryString).get('tab');
-      return hrefTab === currentTab;
+    // For admin, handle default tab vs specific tabs
+    if(isAdmin) {
+      const hrefTab = queryString ? new URLSearchParams(queryString).get('tab') : null;
+      const defaultTab = 'fleet';
+      
+      // The main "Dashboard" link (/admin) is active if currentTab is null OR 'fleet'
+      if (href === '/admin') {
+        return !currentTab || currentTab === defaultTab;
+      }
+      
+      // A specific tab link is active if its tab matches the currentTab
+      if (hrefTab) {
+        return hrefTab === currentTab;
+      }
     }
 
-    // This handles the main '/admin' link, which should only be active if no tab is selected.
-    // The default tab is 'fleet', so we check against that.
-    return !currentTab || currentTab === 'fleet' && href === '/admin?tab=fleet' || !currentTab && href === '/admin';
+    // Default behavior for other paths
+    return pathname === href;
   };
   
    const checkDashboardActive = () => {
     // The main dashboard is active if we are on /admin and there's no tab, or if the tab is 'fleet'.
-    // The link for "Dashboard" in adminNav is just "/admin".
     if (pathname !== '/admin') return false;
-    return !currentTab;
+    return !currentTab || currentTab === 'fleet';
   };
 
 
@@ -84,6 +94,25 @@ export default function SidebarNav() {
                 </SidebarMenuButton>
               </SidebarMenuItem>
             )
+        }
+        
+        // Special handling for Fleet Overview link to also be active for default dashboard
+        if (isAdmin && item.href === '/admin?tab=fleet') {
+          return (
+            <SidebarMenuItem key={item.name}>
+              <SidebarMenuButton
+                  asChild
+                  isActive={currentTab === 'fleet' || !currentTab && pathname === '/admin'}
+                  disabled={item.disabled}
+                  tooltip={item.name}
+              >
+                  <Link href={item.href}>
+                  <item.icon />
+                  <span>{item.name}</span>
+                  </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          )
         }
 
         return (

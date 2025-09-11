@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -7,15 +8,21 @@ import DriverManagement from "./components/driver-management";
 import AttendanceRecords from "./components/attendance-records";
 import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
 
 
 export default function AdminDashboardPage() {
+  const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
   const tab = searchParams.get('tab') || 'fleet';
 
+  const handleTabChange = (newTab: string) => {
+    router.push(`${pathname}?tab=${newTab}`);
+  };
+
   return (
-    <Tabs defaultValue={tab} className="w-full">
+    <Tabs value={tab} onValueChange={handleTabChange} className="w-full">
       <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 h-auto">
         <TabsTrigger value="fleet">Fleet Overview</TabsTrigger>
         <TabsTrigger value="assignment">Route Assignment</TabsTrigger>
