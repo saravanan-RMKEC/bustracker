@@ -15,12 +15,14 @@ import {
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 
+const indianPhoneNumberRegex = /^\+91[1-9]\d{9}$/;
+
 const formSchema = z.object({
   name: z.string().min(2, {
     message: "Name must be at least 2 characters.",
   }),
-  contact: z.string().min(10, {
-    message: "Contact must be a valid phone number.",
+  contact: z.string().regex(indianPhoneNumberRegex, {
+    message: "Must be a valid Indian phone number (e.g., +911234567890).",
   }),
   licenseNumber: z.string().min(5, {
     message: "License number must be at least 5 characters.",
@@ -76,7 +78,7 @@ export default function AddDriverForm() {
                 <FormItem>
                 <FormLabel>Contact Phone</FormLabel>
                 <FormControl>
-                    <Input placeholder="+1-202-555-0101" {...field} />
+                    <Input placeholder="+911234567890" {...field} />
                 </FormControl>
                 <FormMessage />
                 </FormItem>
